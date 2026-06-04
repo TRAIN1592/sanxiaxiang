@@ -4,7 +4,7 @@ import ModulePage from "@/pages/ModulePage";
 
 export default function App() {
   return (
-    <Router>
+    <Router basename="/sanxiaxiang">
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/qinqiang" element={<ModulePage />} />
