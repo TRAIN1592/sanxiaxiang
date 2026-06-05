@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Play, BookOpen, Presentation } from 'lucide-react';
 import { getModuleById } from '@/data/modules';
@@ -6,9 +6,8 @@ import VideoPlayer from '@/components/VideoPlayer';
 import { useState } from 'react';
 
 export default function ModulePage() {
-  const location = useLocation();
-  // 从路径中提取模块ID，例如 /qinqiang -> qinqiang
-  const moduleId = location.pathname.slice(1);
+  const params = useParams<{ moduleId: string }>();
+  const moduleId = params.moduleId || '';
   const module = getModuleById(moduleId);
   const [activeTab, setActiveTab] = useState<'intro' | 'video' | 'ppt'>('intro');
 
